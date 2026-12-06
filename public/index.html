@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#201633"><meta name="description" content="Крокодил — игра с друзьями в рисование и угадывание слов.">
+<title>Крокодил — рисуй и угадывай</title><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+<a class="brand" href="/" aria-label="Крокодил, главная"><span class="logo">✎</span>Крокодил<span class="brand-dot">.</span></a>
+<div class="top-actions"><button class="quiet" id="rules" type="button">Как играть</button><a class="download" href="/Krokodil.exe" download><span aria-hidden="true">↓</span> <span>Версия для ПК</span></a></div>
+</div></header>
+<main>
+<section id="lobby">
+<div class="lobby-grid">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> ИГРА ДЛЯ 2–12 ДРУЗЕЙ</p>
+      <h1>Рисуй.<br><em>Угадывай.</em></h1>
+      <p class="intro">Один рисует загаданное слово. Остальные наперегонки угадывают его в чате.</p>
+    </div>
+    <div class="mascot-frame" aria-hidden="true"><div class="orbit"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="fallback">🐊</span><img id="mascot" src="/mascot.webp" decoding="async" fetchpriority="low" alt=""></div>
+    <div class="doodle" aria-hidden="true">~</div>
+  </section>
+  <section class="entry card">
+    <div class="entry-icon" aria-hidden="true">✦</div>
+    <h2>В игру!</h2>
+    <p class="muted">Создай комнату или присоединись к друзьям.</p>
+    <form id="entryform">
+      <label for="name">Твоё имя</label>
+      <input id="name" autocomplete="nickname" placeholder="Например, Кроки" maxlength="20" required>
+      <button class="primary create" type="submit" value="create">Создать комнату</button>
+      <div class="divider"><span>или войди по коду</span></div>
+      <label class="sr" for="code">Код комнаты</label>
+      <div class="join-row"><input id="code" placeholder="КОД" maxlength="5" spellcheck="false" autocomplete="off"><button class="secondary" type="submit" value="join">Войти</button></div>
+      <p id="entryerror" class="error" role="alert" hidden></p>
+    </form>
+  </section>
+</div>
+<div class="quick-rules" aria-label="Как проходит раунд">
+  <div><span class="quick-icon violet">▤</span><div><strong>Выбери слово</strong><small>Ведущему дают три варианта</small></div></div>
+  <div><span class="quick-icon peach">✎</span><div><strong>Нарисуй</strong><small>Кисть, маркер и баллончик</small></div></div>
+  <div><span class="quick-icon lime">✦</span><div><strong>Угадай первым</strong><small>Ответы пишут в общий чат</small></div></div>
+</div>
+</section>
+<section id="room" hidden>
+<div class="room-bar"><div><p class="eyebrow"><span></span> КОМНАТА</p><h1 id="roomcode"></h1></div><div class="room-actions"><span id="connection" role="status"></span><button class="secondary" id="copy">Пригласить</button><button class="quiet" id="leave">Выйти</button></div></div>
+<div class="room-grid">
+  <section class="card board-card">
+    <div class="round-bar"><div><p class="mini" id="round"></p><strong id="round-title"></strong></div><div id="timer" hidden aria-label="Осталось секунд"></div></div>
+    <div class="drawing">
+      <canvas id="canvas" width="1000" height="650" aria-label="Игровой холст"></canvas>
+      <div id="overlay" class="overlay"></div>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <div class="tool-group" aria-label="Инструменты">
+        <button class="tool active" data-tool="brush" title="Кисть" aria-pressed="true">✎ <span>Кисть</span></button>
+        <button class="tool" data-tool="marker" title="Маркер" aria-pressed="false">▰ <span>Маркер</span></button>
+        <button class="tool" data-tool="spray" title="Баллончик" aria-pressed="false">⠿ <span>Баллончик</span></button>
+        <button class="tool" data-tool="eraser" title="Ластик" aria-pressed="false">◩ <span>Ластик</span></button>
+      </div>
+      <div class="tool-group palette" id="palette" aria-label="Цвета"></div>
+      <label class="width">Толщина <input id="width" type="range" min="2" max="48" value="8"><output id="widthout" for="width">8</output></label>
+      <div class="tool-group edits"><button class="tool" id="undo" title="Отменить последний штрих">↶ Отменить</button><button class="tool" id="clear">Очистить</button></div>
+    </div>
+  </section>
+  <aside class="sidebar">
+    <section class="card people"><h2>Игроки <span id="count"></span></h2><ul id="players"></ul></section>
+    <section class="card chat"><h2>Чат</h2><div id="messages" aria-live="polite"></div><form id="chatform"><label class="sr" for="message">Сообщение</label><input id="message" autocomplete="off" maxlength="180" placeholder="Твоя догадка…"><button type="submit" aria-label="Отправить">➤</button></form></section>
+  </aside>
+</div>
+<div id="toast" class="toast" hidden role="status"></div>
+</section>
+</main>
+<footer><span>Крокодил<span class="brand-dot">.</span></span><span>Игра в рисунки и догадки</span></footer>
+<dialog id="rules-dialog"><form method="dialog"><button aria-label="Закрыть" class="dialog-close">×</button></form><div class="entry-icon">✎</div><h2>Как играть</h2><ol><li>Создай комнату, отправь друзьям ссылку и начни игру.</li><li>Ведущий выбирает одно из трёх слов и рисует его. На рисунок и ответы даётся 90 секунд.</li><li>Пишите догадки в чат. Первый правильный ответ приносит 100 очков угадавшему и 50 ведущему.</li><li>В следующем раунде рисует другой игрок.</li></ol></dialog>
+</body></html>
+

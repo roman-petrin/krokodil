@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: krokodil-game
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /health
+

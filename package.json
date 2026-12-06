@@ -1,0 +1,14 @@
+{
+  "name": "krokodil-game",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test game.test.mjs",
+    "build:worker": "node build-worker.mjs"
+  }
+}
+
